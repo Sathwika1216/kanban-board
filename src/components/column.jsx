@@ -1,15 +1,17 @@
 import TaskCard from "./TaskCard";
-import { useDroppable } from "@dnd-kit/core";
-function Column({ title, status, tasks, moveTask, deleteTask, editTask }) {
-  const { setNodeRef } = useDroppable({
-    id: status,
-  });
+
+function Column({ title, tasks, moveTask, deleteTask, editTask }) {
   return (
     <div
-      ref={setNodeRef}
-      style={{ width: "250px", background: "black", padding: "10px" }}
+      style={{
+        width: "250px",
+        background: "black",
+        padding: "10px",
+        borderRadius: "8px",
+      }}
     >
       <h2>{title}</h2>
+
       {tasks.map((task) => (
         <TaskCard
           key={task.id}
@@ -22,4 +24,5 @@ function Column({ title, status, tasks, moveTask, deleteTask, editTask }) {
     </div>
   );
 }
+
 export default Column;

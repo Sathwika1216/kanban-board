@@ -1,33 +1,51 @@
-import { useDraggable } from "@dnd-kit/core";
-
 function TaskCard({ task, moveTask, deleteTask, editTask }) {
-  const { attributes, listeners, setNodeRef, transform } = useDraggable({
-    id: task.id,
-  });
-
-  const style = {
-    border: "1px solid gray",
-    padding: "8px",
-    margin: "8px 0",
-    transform: transform
-      ? `translate(${transform.x}px, ${transform.y}px)`
-      : undefined,
-  };
-
   return (
-    <div ref={setNodeRef} style={style} {...listeners} {...attributes}>
+    <div
+      style={{
+        border: "1px solid gray",
+        padding: "8px",
+        margin: "8px 0",
+        background: "black",
+      }}
+    >
       <p>{task.title}</p>
 
-      <button onClick={() => deleteTask(task.id)}>Delete</button>
+      <div style={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
+        {task.status === "todo" && (
+          <button onClick={() => moveTask(task.id, "inprogress")}>
+            Move to In Progress
+          </button>
+        )}
 
-      <button
-        onClick={() => {
-          const newTitle = prompt("Edit task:", task.title);
-          if (newTitle) editTask(task.id, newTitle);
-        }}
-      >
-        Edit
-      </button>
+        {task.status === "inprogress" && (
+          <>
+            <button onClick={() => moveTask(task.id, "todo")}>
+              Move to Todo
+            </button>
+
+            <button onClick={() => moveTask(task.id, "done")}>
+              Move to Done
+            </button>
+          </>
+        )}
+
+        {task.status === "done" && (
+          <button onClick={() => moveTask(task.id, "inprogress")}>
+            Move to In Progress
+          </button>
+        )}
+
+        <button onClick={() => deleteTask(task.id)}>Delete</button>
+
+        <button
+          onClick={() => {
+            const newTitle = prompt("Edit task:", task.title);
+            if (newTitle) editTask(task.id, newTitle);
+          }}
+        >
+          Edit
+        </button>
+      </div>
     </div>
   );
 }
